@@ -1,0 +1,3 @@
+/mnt/nextcloud-data-v2  192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
+/mnt/navidrome-music 192.168.1.50(rw,sync,no_subtree_check,root_squash) 192.168.1.51(rw,sync,no_subtree_check,root_squash) 192.168.1.52(rw,sync,no_subtree_check,root_squash) 192.168.1.53(rw,sync,no_subtree_check,root_squash)
+/mnt/backups/navidrome 192.168.1.50(rw,sync,no_subtree_check,root_squash) 192.168.1.51(rw,sync,no_subtree_check,root_squash) 192.168.1.52(rw,sync,no_subtree_check,root_squash) 192.168.1.53(rw,sync,no_subtree_check,root_squash)

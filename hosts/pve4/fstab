@@ -1,0 +1,9 @@
+# <file system> <mount point> <type> <options> <dump> <pass>
+/dev/pve/root / ext4 errors=remount-ro 0 1
+UUID=E0E2-B8B3 /boot/efi vfat defaults 0 1
+/dev/pve/swap none swap sw 0 0
+proc /proc proc defaults 0 0
+UUID=34cfc5fa-91ca-47e7-9940-ead8c6d69fe9  /mnt/nextcloud-data  ext4  defaults,nofail  0  2
+UUID=d149602a-d76e-470a-bc26-4eea59d0a1ec  /mnt/nextcloud-data-v2  ext4  defaults,nofail  0  2
+UUID=b70d8690-7205-4de4-b061-03472dc17ffe  /mnt/navidrome-music  ext4  defaults,nofail,x-systemd.device-timeout=10s  0  2
+UUID=1520fa15-41bd-4a13-bd99-80d8c0265c6a /mnt/backups  ext4  defaults,nofail,x-systemd.device-timeout=10s  0  2
