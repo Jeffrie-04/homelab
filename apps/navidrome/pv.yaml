@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: navidrome-music-pv
+spec:
+  capacity:
+    storage: 492Gi
+  accessModes:
+    - ReadWriteMany          
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 192.168.1.13    
+    path: /mnt/navidrome-music  
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: navidrome-backups-pv
+spec:
+  capacity:
+    storage: 10Gi            
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 192.168.1.13     
+    path: /mnt/backups/navidrome   
