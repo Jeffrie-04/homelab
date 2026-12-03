@@ -40,7 +40,7 @@ spec:
             - name: TZ
               value: America/New_York      # K3s VMs run UTC; keeps backup at 3:30 AM local
             - name: ND_MUSICFOLDER
-              value: /music
+              value: /music/Library
             - name: ND_DATAFOLDER
               value: /data
             - name: ND_LOGLEVEL
