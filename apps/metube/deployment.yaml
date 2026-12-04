@@ -21,7 +21,7 @@ spec:
       automountServiceAccountToken: false   # never calls the k8s API
       containers:
         - name: metube
-          image: ghcr.io/alexta69/metube:<NEW_TAG>   # pin a release tag
+          image: ghcr.io/alexta69/metube:TAG   # pin a release tag
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
