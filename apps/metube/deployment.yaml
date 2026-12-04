@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metube
+  namespace: metube
+  labels:
+    app.kubernetes.io/name: metube
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: metube
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: metube
+    spec:
+      automountServiceAccountToken: false   # never calls the k8s API
+      containers:
+        - name: metube
+          image: ghcr.io/alexta69/metube:REPLACE_WITH_TAG   # pin a release tag
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8081
+          env:
+            - name: TZ
+              value: America/New_York
+            - name: PUID
+              value: "1000"                 # matches NFS ownership
+            - name: PGID
+              value: "1000"
+            - name: CHOWN_DIRS
+              value: "false"                # root_squash: root can't chown on NFS; dirs pre-owned 1000:1000
+            - name: DOWNLOAD_DIR
+              value: /music/library
+            - name: AUDIO_DOWNLOAD_DIR
+              value: /music/library         # finished files land where Navidrome watches
+            - name: TEMP_DIR
+              value: /music/incoming        # in-progress files stay out of Navidrome's library
+            - name: STATE_DIR
+              value: /state                 # queue/history only; emptyDir
+            - name: MAX_CONCURRENT_DOWNLOADS
+              value: "2"
+          volumeMounts:
+            - name: music
+              mountPath: /music
+            - name: state
+              mountPath: /state
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi                   # ffmpeg audio extraction headroom
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 20
+      volumes:
+        - name: music
+          persistentVolumeClaim:
+            claimName: metube-music-pvc
+        - name: state
+          emptyDir: {}
