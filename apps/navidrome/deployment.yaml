@@ -54,9 +54,11 @@ spec:
             - name: ND_BACKUP_PATH
               value: /navibackup
             - name: ND_BACKUP_SCHEDULE
-              value: "30 3 * * *"          # daily 3:30 AM
+              value: "30 8 * * *"          # daily 3:30 AM
             - name: ND_BACKUP_COUNT
-              value: "3"                   # ~3 days of history
+              value: "3"
+            - name: ND_SCANNER_SCHEDULE
+              value: "@every 5m"                      # ~3 days of history
             - name: ND_PASSWORDENCRYPTIONKEY
               valueFrom:
                 secretKeyRef:
